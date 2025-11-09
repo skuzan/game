@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>RPG Savaş Oyunu</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- iOS benzeri tipografi için sistem fontları -->
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- iOS Large Title Header -->
+      <header class="ios-header">
+        <div class="status-safe"></div>
+        <div class="title-wrap">
+          <h1 class="large-title">Savaş Oyunu</h1>
+          <p class="subtitle">OOP Practice</p>
+        </div>
+        <div id="level-display" class="level-chip">
+          Seviye: <span id="currentLevel">1</span>
+        </div>
+      </header>
+
+      <!-- Arena (Player vs Enemy) -->
+      <main class="arena">
+        <!-- Oyuncu -->
+        <section class="character player">
+          <article class="card glass">
+            <div class="card-header">
+              <div class="avatar player-avatar">
+                <img
+                  src="/img/knight.avif"
+                  alt="Savaşçı avatarı" />
+              </div>
+              <div class="title-block">
+                <h2 class="card-title">Savaşçı</h2>
+                <div class="meta-row">
+                  <span class="badge neutral">🗡 Saldırı: <span id="playerAttack">20</span></span>
+                  <span class="badge neutral">🛡 Savunma: <span id="playerDefense">5</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stats">
+              <div class="stat-line">
+                <span>Can</span>
+                <span><strong id="playerHp">100</strong> / <strong id="playerMaxHp">100</strong></span>
+              </div>
+              <div class="hp-bar">
+                <div class="hp-fill" id="playerHpBar" style="width:100%">100%</div>
+              </div>
+            </div>
+
+            <div class="button-stack">
+              <button class="btn btn-danger attack-btn" onclick="game.playerAttack()">
+                ⚔ Saldır
+              </button>
+              <button class="btn btn-success heal-btn" onclick="game.playerHeal()">
+                💊 İyileş
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Düşman -->
+        <section class="character enemy">
+          <article class="card glass">
+            <div class="card-header">
+              <div class="avatar enemy-avatar">
+                <img
+                  src="/img/dragon.avif"
+                  alt="Ejderha avatarı" />
+              </div>
+              <div class="title-block">
+                <h2 class="card-title" id="enemyName">Ejderha</h2>
+                <div class="meta-row">
+                  <span class="badge neutral">🔥 Saldırı: <span id="enemyAttack">20</span></span>
+                  <span class="badge neutral">🪨 Savunma: <span id="enemyDefense">6</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stats">
+              <div class="stat-line">
+                <span>Can</span>
+                <span><strong id="enemyHp">100</strong> / <strong id="enemyMaxHp">100</strong></span>
+              </div>
+              <div class="hp-bar enemy-bar">
+                <div class="hp-fill" id="enemyHpBar" style="width:100%">100%</div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <!-- Aksiyon Konsolu -->
+      <section class="console">
+        <div id="action-log" class="log glass">Savaş Başladı!</div>
+        <div id="gameOver" class=""></div>
+        <button class="btn btn-primary reset-btn" onclick="game.reset()">↻ Yeni Oyun</button>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
